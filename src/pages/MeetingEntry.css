@@ -1,0 +1,45 @@
+.meetflow-prejoin {
+  --lk-bg: #171717;
+  --lk-fg: #ffffff;
+  --lk-control-bg: #262626;
+  --lk-control-hover-bg: #383838;
+  --lk-accent-bg: #ffffff;
+  --lk-accent-fg: #171717;
+
+  width: 100%;
+}
+
+.meetflow-prejoin .lk-prejoin {
+  width: 100%;
+  max-width: 640px;
+  margin: auto;
+}
+
+.meetflow-prejoin .lk-video-container {
+  overflow: hidden;
+  border-radius: 20px;
+  background: #171717;
+  border: 1px solid #303030;
+}
+
+.meetflow-prejoin .lk-join-button {
+  background: #ffffff;
+  color: #171717;
+  border-radius: 12px;
+  padding: 14px;
+  font-weight: 600;
+  width: 100%;
+}
+
+.meetflow-prejoin .lk-join-button:hover {
+  background: #e5e5e5;
+}
+
+/* MeetFlow already uses authenticated user names */
+.meetflow-prejoin #username {
+  display: none;
+}
+
+.meetflow-prejoin .lk-username-container {
+  width: 100%;
+}
