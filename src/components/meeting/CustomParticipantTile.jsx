@@ -1,3 +1,4 @@
+
 import {
   useTrackRefContext,
   useIsSpeaking,
@@ -22,7 +23,6 @@ function CustomParticipantTile({
   onToggleFocus,
   isFocused = false,
 }) {
-
   const trackRef = useTrackRefContext()
   const participant = trackRef.participant
 
@@ -45,6 +45,10 @@ function CustomParticipantTile({
   const isScreenShare =
     trackRef.source === Track.Source.ScreenShare
 
+  const shouldMirror =
+    participant.isLocal &&
+    trackRef.source === Track.Source.Camera
+
   const hasVideo =
     isTrackReference(trackRef) && !isVideoMuted
 
@@ -66,7 +70,6 @@ function CustomParticipantTile({
             : 'border-neutral-800'
         }`}
     >
-
       {/* Camera or screen-sharing video */}
       {hasVideo ? (
         <VideoTrack
@@ -79,15 +82,15 @@ function CustomParticipantTile({
             objectFit: isScreenShare
               ? 'contain'
               : 'cover',
+            transform: shouldMirror
+              ? 'scaleX(-1)'
+              : 'none',
           }}
         />
       ) : (
-
         /* Avatar placeholder */
         <div className="absolute inset-0 flex flex-col items-center justify-center">
-
           <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-neutral-800 border border-neutral-700 flex items-center justify-center">
-
             {isScreenShare ? (
               <MonitorUp size={36} />
             ) : (
@@ -95,7 +98,6 @@ function CustomParticipantTile({
                 {initials}
               </span>
             )}
-
           </div>
 
           <p className="text-xs text-neutral-500 mt-4">
@@ -103,44 +105,41 @@ function CustomParticipantTile({
               ? 'Screen unavailable'
               : 'Camera off'}
           </p>
-
         </div>
-
       )}
 
-{/* Focus mode button */}
-{onToggleFocus && (
-  <button
-    type="button"
-    aria-label={
-      isFocused
-        ? 'Return to grid view'
-        : 'Enlarge participant'
-    }
-    title={
-      isFocused
-        ? 'Return to grid view'
-        : 'Enlarge participant'
-    }
-    onClick={() => onToggleFocus(trackRef)}
-    className="absolute top-3 right-3 z-10
-      w-9 h-9 rounded-lg bg-black/60
-      backdrop-blur-md flex items-center
-      justify-center text-white
-      hover:bg-black/80 transition-colors"
-  >
-    {isFocused ? (
-      <Minimize2 size={18} />
-    ) : (
-      <Maximize2 size={18} />
-    )}
-  </button>
-)}
+      {/* Focus mode button */}
+      {onToggleFocus && (
+        <button
+          type="button"
+          aria-label={
+            isFocused
+              ? 'Return to grid view'
+              : 'Enlarge participant'
+          }
+          title={
+            isFocused
+              ? 'Return to grid view'
+              : 'Enlarge participant'
+          }
+          onClick={() => onToggleFocus(trackRef)}
+          className="absolute top-3 right-3 z-10
+            w-9 h-9 rounded-lg bg-black/60
+            backdrop-blur-md flex items-center
+            justify-center text-white
+            hover:bg-black/80 transition-colors"
+        >
+          {isFocused ? (
+            <Minimize2 size={18} />
+          ) : (
+            <Maximize2 size={18} />
+          )}
+        </button>
+      )}
 
       {/* Speaking indicator */}
       {isSpeaking && (
         <div className="absolute top-3 left-3 flex items-center gap-2 bg-black/60 backdrop-blur-md rounded-full px-3 py-1.5">
-
           <AudioLines
             size={15}
             className="text-green-400"
@@ -149,37 +148,30 @@ function CustomParticipantTile({
           <span className="text-xs text-green-400">
             Speaking
           </span>
-
         </div>
       )}
 
       {/* Screen sharing indicator */}
       {isScreenShare && (
         <div className="absolute top-3 right-14 bg-black/60 backdrop-blur-md rounded-lg px-3 py-2 flex items-center gap-2">
-
           <MonitorUp size={15} />
 
           <span className="text-xs">
             Presenting
           </span>
-
         </div>
       )}
 
       {/* Participant name */}
       <div className="absolute bottom-3 left-3 max-w-[75%] bg-black/60 backdrop-blur-md rounded-lg px-3 py-2">
-
         <p className="text-sm font-medium text-white truncate">
           {displayName}
-
           {participant.isLocal && ' (You)'}
         </p>
-
       </div>
 
       {/* Microphone status */}
       <div className="absolute bottom-3 right-3 w-9 h-9 bg-black/60 backdrop-blur-md rounded-full flex items-center justify-center">
-
         {microphoneOff ? (
           <MicOff
             size={18}
@@ -191,9 +183,7 @@ function CustomParticipantTile({
             className="text-white"
           />
         )}
-
       </div>
-
     </div>
   )
 }
