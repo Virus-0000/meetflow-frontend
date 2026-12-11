@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 
 import {
+    Link,
   Navigate,
   useSearchParams,
 } from 'react-router-dom'
@@ -284,15 +285,13 @@ function Login() {
 
                 Don't have an account?{' '}
 
-                <a
-href={`${import.meta.env.VITE_FRAPPE_URL || 'http://meetflow.localhost:8000'}/login#signup`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-neutral-900
-                    hover:underline"
-                >
-                  Create account
-                </a>
+              <Link
+  to="/register"
+  className="font-semibold text-neutral-900
+    hover:underline"
+>
+  Create account
+</Link>
 
               </p>
 

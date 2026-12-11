@@ -9,6 +9,12 @@ const api = axios.create({
   },
 })
 
+// Public authentication endpoints
+const publicEndpoints = [
+  '/method/login',
+  '/method/meetflow.auth.register',
+]
+
 // Request interceptor
 api.interceptors.request.use(async (config) => {
   const method = config.method?.toLowerCase()
@@ -20,8 +26,12 @@ api.interceptors.request.use(async (config) => {
     'delete',
   ].includes(method)
 
+  const isPublicEndpoint = publicEndpoints.includes(
+    config.url
+  )
+
   // Attach CSRF token to authenticated requests
-  if (requiresCSRF && config.url !== '/method/login') {
+  if (requiresCSRF && !isPublicEndpoint) {
     const response = await api.get(
       '/method/meetflow.api.get_csrf'
     )

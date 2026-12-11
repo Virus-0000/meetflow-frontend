@@ -6,6 +6,7 @@ import {
 } from 'react-router-dom'
 
 import Login from './pages/Login'
+import Register from './pages/Register'
 import Dashboard from './pages/Dashboard'
 import MeetingEntry from './pages/MeetingEntry'
 import MeetingHistory from './pages/MeetingHistory'
@@ -44,10 +45,19 @@ function AppRoutes() {
         }
       />
 
-      {/* Public route */}
+      {/* Public routes */}
       <Route
         path="/login"
         element={<Login />}
+      />
+
+      <Route
+        path="/register"
+        element={
+          isAuthenticated
+            ? <Navigate to="/dashboard" replace />
+            : <Register />
+        }
       />
 
       {/* Protected routes */}
@@ -58,10 +68,10 @@ function AppRoutes() {
           element={<Dashboard />}
         />
 
-       <Route
-  path="/meeting/:meetingCode"
-  element={<MeetingEntry />}
-/>
+        <Route
+          path="/meeting/:meetingCode"
+          element={<MeetingEntry />}
+        />
 
         <Route
           path="/history"
